@@ -1,0 +1,2301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NIKI VAGAIL — Atelier | Couture, Portfolio & Store</title>
+
+  <!-- Luxury Editorial Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    /* =========================================
+       1. VARIABLES & RESET
+       ========================================= */
+    :root {
+      --bg-noir: #090908;
+      --bg-elevated: #12110f;
+      --bg-card: #161411;
+      --gold-light: #f3e0b5;
+      --gold-mid: #c9a45c;
+      --gold-deep: #8f6b29;
+      --gold-grad: linear-gradient(135deg, #f3e0b5 0%, #c9a45c 45%, #8f6b29 100%);
+      --text-main: #f5f1e8;
+      --text-muted: #9e9689;
+      --border-gold: rgba(201, 164, 92, 0.22);
+      --border-subtle: rgba(245, 241, 232, 0.08);
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Montserrat', sans-serif;
+      --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-noir);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: var(--bg-noir);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle Film Grain Overlay */
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9990;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg-noir); }
+    ::-webkit-scrollbar-thumb { background: var(--gold-deep); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--gold-mid); }
+
+    /* =========================================
+       2. PRELOADER
+       ========================================= */
+    .preloader {
+      position: fixed;
+      inset: 0;
+      background: #060605;
+      z-index: 10000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.9s var(--ease-luxe), visibility 0.9s var(--ease-luxe);
+    }
+
+    .preloader.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .preloader-logo {
+      width: 140px;
+      height: auto;
+      opacity: 0;
+      transform: scale(0.92);
+      animation: preloaderFade 1.4s var(--ease-luxe) forwards;
+    }
+
+    .preloader-line {
+      width: 0;
+      height: 1px;
+      background: var(--gold-grad);
+      margin-top: 24px;
+      animation: lineGrow 1.6s var(--ease-luxe) 0.2s forwards;
+    }
+
+    @keyframes preloaderFade {
+      to { opacity: 1; transform: scale(1); }
+    }
+    @keyframes lineGrow {
+      to { width: 160px; }
+    }
+
+    /* =========================================
+       3. CUSTOM CURSOR (DESKTOP)
+       ========================================= */
+    .cursor-dot, .cursor-ring {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 9999;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      display: none;
+    }
+
+    @media (pointer: fine) {
+      .cursor-dot, .cursor-ring { display: block; }
+    }
+
+    .cursor-dot {
+      width: 5px;
+      height: 5px;
+      background: var(--gold-light);
+    }
+
+    .cursor-ring {
+      width: 34px;
+      height: 34px;
+      border: 1px solid rgba(201, 164, 92, 0.55);
+      transition: width 0.25s ease, height 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .cursor-ring.active {
+      width: 56px;
+      height: 56px;
+      border-color: var(--gold-light);
+      background: rgba(201, 164, 92, 0.08);
+    }
+
+    /* =========================================
+       4. NAVIGATION
+       ========================================= */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 18px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.45s ease, padding 0.45s ease, border-color 0.45s ease;
+      border-bottom: 1px solid transparent;
+    }
+
+    header.scrolled {
+      background: rgba(9, 9, 8, 0.9);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      padding: 12px 5%;
+      border-bottom: 1px solid var(--border-gold);
+    }
+
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .brand-logo-img {
+      height: 44px;
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 2px 8px rgba(201, 164, 92, 0.2));
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+
+    .brand-text span:first-child {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      letter-spacing: 0.22em;
+      background: var(--gold-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 500;
+    }
+
+    .brand-text span:last-child {
+      font-size: 0.56rem;
+      letter-spacing: 0.45em;
+      color: var(--text-muted);
+      margin-top: 4px;
+      text-transform: uppercase;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      cursor: pointer;
+      position: relative;
+      padding: 6px 0;
+      transition: color 0.3s ease;
+    }
+
+    .nav-btn::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      height: 1px;
+      background: var(--gold-grad);
+      transform: translateX(-50%);
+      transition: width 0.35s var(--ease-luxe);
+    }
+
+    .nav-btn:hover, .nav-btn.active {
+      color: var(--gold-light);
+    }
+
+    .nav-btn.active::after, .nav-btn:hover::after {
+      width: 100%;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .currency-toggle {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      font-size: 0.65rem;
+      letter-spacing: 0.16em;
+      padding: 6px 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: var(--font-sans);
+    }
+
+    .currency-toggle:hover {
+      background: rgba(201, 164, 92, 0.15);
+    }
+
+    .bag-btn {
+      background: none;
+      border: 1px solid var(--border-gold);
+      color: var(--text-main);
+      padding: 8px 16px;
+      font-family: var(--font-sans);
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s ease;
+    }
+
+    .bag-btn:hover {
+      border-color: var(--gold-light);
+      color: var(--gold-light);
+      background: rgba(201, 164, 92, 0.08);
+    }
+
+    .bag-count {
+      background: var(--gold-grad);
+      color: #090908;
+      font-weight: 600;
+      font-size: 0.65rem;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--gold-light);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    /* =========================================
+       5. PAGE VIEWS & TRANSITIONS
+       ========================================= */
+    .page-view {
+      display: none;
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s var(--ease-luxe), transform 0.65s var(--ease-luxe);
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
+    .page-view.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Scroll Reveal Utility */
+    .reveal {
+      opacity: 0;
+      transform: translateY(34px);
+      transition: opacity 0.9s var(--ease-luxe), transform 0.9s var(--ease-luxe);
+    }
+
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Gold Typography Helper */
+    .gold-text {
+      background: var(--gold-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Luxury Buttons */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 15px 38px;
+      background: var(--gold-grad);
+      color: #090908;
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.35s var(--ease-luxe), box-shadow 0.35s ease;
+    }
+
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent, rgba(255,255,255,0.45), transparent);
+      transform: translateX(-100%);
+      transition: transform 0.7s ease;
+    }
+
+    .btn-primary:hover::before {
+      transform: translateX(100%);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(201, 164, 92, 0.28);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 36px;
+      background: transparent;
+      color: var(--gold-light);
+      border: 1px solid var(--border-gold);
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.35s var(--ease-luxe);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold-light);
+      background: rgba(201, 164, 92, 0.1);
+      transform: translateY(-2px);
+    }
+
+    /* =========================================
+       6. HOME PAGE
+       ========================================= */
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 6% 80px;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(201, 164, 92, 0.11) 0%, rgba(9, 9, 8, 0.92) 50%),
+        url(./005.jpeg) center/cover no-repeat;
+      opacity: 0.42;
+      transform: scale(1.05);
+      animation: heroSlowZoom 18s ease-in-out infinite alternate;
+      z-index: 0;
+    }
+
+    @keyframes heroSlowZoom {
+      from { transform: scale(1.02); }
+      to { transform: scale(1.1); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hero-logo {
+      width: min(260px, 60vw);
+      height: auto;
+      margin-bottom: 18px;
+      filter: drop-shadow(0 12px 35px rgba(201, 164, 92, 0.25));
+      animation: floatLogo 6s ease-in-out infinite;
+    }
+
+    @keyframes floatLogo {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .hero-eyebrow {
+      font-size: 0.7rem;
+      letter-spacing: 0.42em;
+      text-transform: uppercase;
+      color: var(--gold-mid);
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.8rem, 6.5vw, 5.4rem);
+      font-weight: 300;
+      line-height: 1.05;
+      letter-spacing: 0.04em;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      background: var(--gold-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 0.92rem;
+      line-height: 1.9;
+      color: var(--text-muted);
+      max-width: 560px;
+      margin-bottom: 42px;
+      font-weight: 300;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    /* Animated Marquee */
+    .marquee-wrap {
+      border-top: 1px solid var(--border-gold);
+      border-bottom: 1px solid var(--border-gold);
+      padding: 18px 0;
+      overflow: hidden;
+      background: var(--bg-elevated);
+      display: flex;
+      white-space: nowrap;
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 50px;
+      animation: marqueeScroll 28s linear infinite;
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      letter-spacing: 0.25em;
+      color: var(--gold-light);
+      text-transform: uppercase;
+    }
+
+    .marquee-track span::after {
+      content: '✦';
+      margin-left: 50px;
+      color: var(--gold-deep);
+      font-size: 0.85rem;
+    }
+
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Atelier Philosophy Section */
+    .section {
+      padding: 110px 6%;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 70px;
+      align-items: center;
+    }
+
+    .section-tag {
+      font-size: 0.68rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold-mid);
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.2rem, 4vw, 3.4rem);
+      font-weight: 300;
+      line-height: 1.15;
+      margin-bottom: 24px;
+    }
+
+    .body-copy {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      line-height: 1.9;
+      font-weight: 300;
+      margin-bottom: 20px;
+    }
+
+    .editorial-img-frame {
+      position: relative;
+      padding: 16px;
+      border: 1px solid var(--border-gold);
+    }
+
+    .editorial-img-frame img {
+      width: 100%;
+      height: 520px;
+      object-fit: cover;
+      display: block;
+      filter: contrast(1.04) brightness(0.92);
+      transition: transform 0.8s var(--ease-luxe);
+    }
+
+    .editorial-img-frame:hover img {
+      transform: scale(1.02);
+    }
+
+    /* Featured Trio */
+    .trio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      margin-top: 50px;
+    }
+
+    .trio-card {
+      position: relative;
+      overflow: hidden;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+      transition: border-color 0.4s ease, transform 0.5s var(--ease-luxe);
+    }
+
+    .trio-card:hover {
+      border-color: var(--border-gold);
+      transform: translateY(-6px);
+    }
+
+    .trio-card img {
+      width: 100%;
+      height: 410px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.9s var(--ease-luxe);
+    }
+
+    .trio-card:hover img {
+      transform: scale(1.07);
+    }
+
+    .trio-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(9,9,8,0.92) 0%, rgba(9,9,8,0.15) 55%, transparent 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 28px;
+    }
+
+    .trio-overlay span {
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold-mid);
+      margin-bottom: 6px;
+    }
+
+    .trio-overlay h3 {
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      font-weight: 400;
+      color: var(--text-main);
+    }
+
+    /* =========================================
+       7. PORTFOLIO & STORE HEADERS / FILTERS
+       ========================================= */
+    .page-hero {
+      padding: 150px 6% 55px;
+      text-align: center;
+      border-bottom: 1px solid var(--border-subtle);
+      background: radial-gradient(circle at 50% 0%, rgba(201, 164, 92, 0.08), transparent 65%);
+    }
+
+    .page-hero h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.6rem, 5vw, 4.2rem);
+      font-weight: 300;
+      letter-spacing: 0.05em;
+      margin-bottom: 14px;
+    }
+
+    .page-hero p {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      max-width: 560px;
+      margin: 0 auto;
+      line-height: 1.8;
+    }
+
+    .filter-bar {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 38px;
+    }
+
+    .filter-btn {
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 10px 22px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .filter-btn:hover, .filter-btn.active {
+      border-color: var(--gold-mid);
+      color: var(--gold-light);
+      background: rgba(201, 164, 92, 0.09);
+    }
+
+    /* =========================================
+       8. PORTFOLIO MASONRY GRID
+       ========================================= */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      padding: 70px 6% 110px;
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    .portfolio-item {
+      position: relative;
+      overflow: hidden;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+      group: true;
+      transition: border-color 0.4s ease, transform 0.5s var(--ease-luxe);
+    }
+
+    .portfolio-item.tall {
+      grid-row: span 2;
+    }
+
+    .portfolio-item:hover {
+      border-color: var(--gold-mid);
+      transform: translateY(-4px);
+    }
+
+    .portfolio-item img {
+      width: 100%;
+      height: 100%;
+      min-height: 360px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.85s var(--ease-luxe), filter 0.5s ease;
+    }
+
+    .portfolio-item:hover img {
+      transform: scale(1.06);
+      filter: brightness(0.7);
+    }
+
+    .portfolio-count-badge {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      z-index: 2;
+      background: rgba(9, 9, 8, 0.84);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      font-size: 0.62rem;
+      letter-spacing: 0.16em;
+      padding: 5px 10px;
+      text-transform: uppercase;
+    }
+
+    .portfolio-meta {
+      position: absolute;
+      inset: 0;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      background: linear-gradient(to top, rgba(9,9,8,0.92), transparent 60%);
+      opacity: 0.92;
+      transition: opacity 0.4s ease;
+    }
+
+    .portfolio-meta span {
+      font-size: 0.62rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold-mid);
+      margin-bottom: 6px;
+    }
+
+    .portfolio-meta h3 {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-weight: 400;
+      margin-bottom: 6px;
+    }
+
+    .portfolio-meta p {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+
+    /* =========================================
+       9. STORE GRID
+       ========================================= */
+    .store-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 34px;
+      padding: 70px 6% 110px;
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    .product-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.4s ease, transform 0.45s var(--ease-luxe);
+    }
+
+    .product-card:hover {
+      border-color: var(--border-gold);
+      transform: translateY(-5px);
+    }
+
+    .product-img-wrap {
+      position: relative;
+      overflow: hidden;
+      height: 410px;
+      cursor: pointer;
+    }
+
+    .product-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s var(--ease-luxe);
+    }
+
+    .product-card:hover .product-img-wrap img {
+      transform: scale(1.06);
+    }
+
+    .product-badge {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      background: rgba(9, 9, 8, 0.85);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      z-index: 2;
+    }
+
+    .product-count-badge {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: rgba(9, 9, 8, 0.85);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      font-size: 0.6rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 5px 10px;
+      z-index: 2;
+    }
+
+    .product-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .product-cat {
+      font-size: 0.62rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold-mid);
+      margin-bottom: 8px;
+    }
+
+    .product-title {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 400;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+
+    .product-price {
+      font-size: 0.92rem;
+      color: var(--gold-light);
+      letter-spacing: 0.08em;
+      margin-bottom: 18px;
+    }
+
+    .size-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .size-chip {
+      border: 1px solid var(--border-subtle);
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.65rem;
+      padding: 5px 11px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .size-chip.active, .size-chip:hover {
+      border-color: var(--gold-mid);
+      color: var(--gold-light);
+      background: rgba(201, 164, 92, 0.12);
+    }
+
+    .add-to-bag-btn {
+      margin-top: auto;
+      width: 100%;
+      padding: 13px;
+      background: transparent;
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      font-family: var(--font-sans);
+      font-size: 0.68rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .add-to-bag-btn:hover {
+      background: var(--gold-grad);
+      color: #090908;
+      font-weight: 500;
+      border-color: transparent;
+    }
+
+    /* =========================================
+       10. SHOPPING BAG DRAWER
+       ========================================= */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.68);
+      backdrop-filter: blur(5px);
+      z-index: 2000;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.35s ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(440px, 92vw);
+      height: 100vh;
+      background: #0e0d0b;
+      border-left: 1px solid var(--border-gold);
+      z-index: 2001;
+      transform: translateX(100%);
+      transition: transform 0.5s var(--ease-luxe);
+      display: flex;
+      flex-direction: column;
+      padding: 30px;
+    }
+
+    .cart-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .drawer-header h3 {
+      font-family: var(--font-serif);
+      font-size: 1.7rem;
+      font-weight: 300;
+      letter-spacing: 0.08em;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.6rem;
+      cursor: pointer;
+      transition: color 0.25s ease;
+    }
+
+    .close-btn:hover { color: var(--gold-light); }
+
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .cart-empty {
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 60px;
+      font-size: 0.85rem;
+      line-height: 1.8;
+    }
+
+    .cart-item {
+      display: flex;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .cart-item img {
+      width: 72px;
+      height: 92px;
+      object-fit: cover;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .cart-item-info {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .cart-item-title {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      color: var(--text-main);
+    }
+
+    .cart-item-sub {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      letter-spacing: 0.1em;
+    }
+
+    .cart-item-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+    }
+
+    .qty-ctrl {
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .qty-ctrl button {
+      background: none;
+      border: none;
+      color: var(--text-main);
+      padding: 3px 10px;
+      cursor: pointer;
+    }
+
+    .qty-ctrl span {
+      font-size: 0.75rem;
+      padding: 0 6px;
+    }
+
+    .remove-item {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .remove-item:hover { color: #e27d60; }
+
+    .drawer-footer {
+      border-top: 1px solid var(--border-gold);
+      padding-top: 20px;
+    }
+
+    .subtotal-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      font-size: 0.85rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    /* =========================================
+       11. LIGHTBOX MODAL (PORTFOLIO & STORE GALLERY)
+       ========================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 5, 4, 0.88);
+      backdrop-filter: blur(8px);
+      z-index: 3000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.35s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .lightbox-card {
+      background: #11100e;
+      border: 1px solid var(--border-gold);
+      max-width: 1020px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      overflow: hidden;
+      position: relative;
+      transform: scale(0.95);
+      transition: transform 0.45s var(--ease-luxe);
+    }
+
+    .modal-backdrop.open .lightbox-card {
+      transform: scale(1);
+    }
+
+    .lightbox-gallery {
+      background: #090908;
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid var(--border-subtle);
+    }
+
+    .lightbox-stage {
+      position: relative;
+      height: 460px;
+      overflow: hidden;
+    }
+
+    .lightbox-card img.lb-main-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .lb-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      background: rgba(9, 9, 8, 0.78);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      font-size: 1.3rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.25s ease;
+    }
+
+    .lb-nav-btn:hover {
+      background: rgba(201, 164, 92, 0.22);
+      border-color: var(--gold-light);
+    }
+
+    .lb-nav-btn.prev { left: 14px; }
+    .lb-nav-btn.next { right: 14px; }
+
+    .lb-counter {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      background: rgba(9, 9, 8, 0.82);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      padding: 5px 11px;
+      text-transform: uppercase;
+    }
+
+    .lb-thumbs {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      padding: 12px;
+      background: #0d0c0a;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .lb-thumbs.four-cols {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .lb-thumb {
+      border: 1px solid var(--border-subtle);
+      padding: 0;
+      background: transparent;
+      cursor: pointer;
+      overflow: hidden;
+      height: 62px;
+      opacity: 0.55;
+      transition: all 0.25s ease;
+    }
+
+    .lb-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .lb-thumb:hover,
+    .lb-thumb.active {
+      opacity: 1;
+      border-color: var(--gold-light);
+    }
+
+    .lightbox-info {
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 14px;
+      right: 18px;
+      z-index: 5;
+      width: 34px;
+      height: 34px;
+      background: rgba(9, 9, 8, 0.8);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      font-size: 1.4rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #14120e;
+      border: 1px solid var(--gold-mid);
+      color: var(--gold-light);
+      padding: 13px 28px;
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      z-index: 4000;
+      opacity: 0;
+      transition: all 0.4s var(--ease-luxe);
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* =========================================
+       12. FOOTER
+       ========================================= */
+    footer {
+      border-top: 1px solid var(--border-gold);
+      padding: 70px 6% 36px;
+      background: #070706;
+    }
+
+    .footer-grid {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 50px;
+      margin-bottom: 50px;
+    }
+
+    .footer-col h4 {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      color: var(--gold-light);
+      margin-bottom: 18px;
+      letter-spacing: 0.1em;
+    }
+
+    .footer-col p, .footer-col a {
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      line-height: 2;
+      text-decoration: none;
+      display: block;
+      transition: color 0.25s ease;
+    }
+
+    .footer-col a:hover { color: var(--gold-light); }
+
+    .footer-bottom {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.68rem;
+      letter-spacing: 0.15em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    /* =========================================
+       13. RESPONSIVE
+       ========================================= */
+    @media (max-width: 1024px) {
+      .trio-grid, .portfolio-grid, .store-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .split-grid, .lightbox-card {
+        grid-template-columns: 1fr;
+      }
+      .lightbox-gallery {
+        border-right: none;
+        border-bottom: 1px solid var(--border-subtle);
+      }
+      .lightbox-stage { height: 340px; }
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: 260px;
+        height: 100vh;
+        background: #0c0b09;
+        border-left: 1px solid var(--border-gold);
+        flex-direction: column;
+        justify-content: center;
+        transform: translateX(100%);
+        transition: transform 0.4s var(--ease-luxe);
+        z-index: 999;
+      }
+      nav.mobile-open { transform: translateX(0); }
+      .mobile-menu-btn { display: block; z-index: 1001; }
+      .trio-grid, .portfolio-grid, .store-grid, .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .portfolio-item.tall { grid-row: span 1; }
+      .lb-thumbs, .lb-thumbs.four-cols { grid-template-columns: repeat(4, 1fr); }
+      .footer-bottom { flex-direction: column; gap: 10px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Film Grain & Custom Cursor -->
+  <div class="grain-overlay"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- Preloader -->
+  <div class="preloader" id="preloader">
+    <img src="001.png" alt="Niki Vagail Atelier" class="preloader-logo"
+         onerror="this.style.display='none'; document.getElementById('preloaderFallback').style.display='block';" />
+    <div id="preloaderFallback" style="display:none; font-family:'Cormorant Garamond',serif; font-size:3rem; letter-spacing:0.25em;" class="gold-text">NV</div>
+    <div class="preloader-line"></div>
+  </div>
+
+  <!-- Header Navigation -->
+  <header id="header">
+    <div class="brand-link" onclick="navigateTo('home')">
+      <img src="1000672117 (1).png" alt="NV Logo" class="brand-logo-img"
+           onerror="this.outerHTML='<svg width=\'38\' height=\'38\' viewBox=\'0 0 60 60\' fill=\'none\' xmlns=\'http://www.w3.org/2000/svg\'><defs><linearGradient id=\'g\' x1=\'0\' y1=\'0\' x2=\'60\' y2=\'60\' gradientUnits=\'userSpaceOnUse\'><stop stop-color=\'%23f3e0b5\'/><stop offset=\'0.5\' stop-color=\'%23c9a45c\'/><stop offset=\'1\' stop-color=\'%238f6b29\'/></linearGradient></defs><text x=\'6\' y=\'44\' font-family=\'Cormorant Garamond, serif\' font-size=\'38\' fill=\'url(%23g)\'>NV</text></svg>'" />
+      <div class="brand-text">
+        <span>NIKI VAGAIL</span>
+        <span>Atelier</span>
+      </div>
+    </div>
+
+    <nav id="mainNav">
+      <button class="nav-btn active" data-page="home" onclick="navigateTo('home')">Home</button>
+      <button class="nav-btn" data-page="portfolio" onclick="navigateTo('portfolio')">Portfolio</button>
+      <button class="nav-btn" data-page="store" onclick="navigateTo('store')">Store</button>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="currency-toggle" id="currencyToggle" onclick="toggleCurrency()">LKR</button>
+      <button class="bag-btn" onclick="openCart()">
+        Bag <span class="bag-count" id="bagCount">0</span>
+      </button>
+      <button class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Menu">☰</button>
+    </div>
+  </header>
+
+  <!-- =========================================
+       VIEW 1: HOME
+       ========================================= -->
+  <main id="view-home" class="page-view active visible">
+    <section class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-content">
+        <img src="1000672117 (1).png" alt="Niki Vagail Atelier" class="hero-logo"
+             onerror="this.style.display='none'" />
+        <div class="hero-eyebrow">Couture • Bridal • Custom Made</div>
+        <h1>NIKI VAGAIL ATELIER </h1>
+        <div class="hero-eyebrow"><p>An expression of art. A statement of individuality.</p></div>
+<p> Niki Vagail Atelier explores the boundaries of fashion through innovative design, sculptural silhouettes and refined craftsmanship. Discover a world where couture, creativity and individuality unite.
+        <div class="hero-cta-group">
+          <button class="btn-primary" onclick="navigateTo('portfolio')">Explore Portfolio</button>
+          <button class="btn-outline" onclick="navigateTo('store')">Visit The Store</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee-wrap">
+      <div class="marquee-track">
+        <span>Bespoke Couture</span>
+        <span>Bridal Atelier</span>
+        <span>Limited Editions</span>
+        <span>Custom Designs</span>
+        <span>Private Fittings</span>
+        <span>Bespoke Couture</span>
+        <span>Bridal Atelier</span>
+        <span>Limited Editions</span>
+        <span>Custom Designs</span>
+        <span>Private Fittings</span>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="split-grid reveal">
+        <div>
+          <span class="section-tag">The Philosophy</span>
+          <h2 class="section-title">Crafted for the Quietly <span class="gold-text">Unforgettable</span></h2>
+          <p class="body-copy">Every silhouette at Niki Vagail Atelier begins as a raw sketch inspired by golden-hour light, classic draping, and modern structure. Each garment is cut individually to honor movement and form.</p>
+          <p class="body-copy">From one-of-one couture gowns to curated ready-to-wear essentials, our studio blends heirloom finishing with contemporary minimalism.</p>
+          <button class="btn-outline" style="margin-top: 14px;" onclick="navigateTo('portfolio')">View Full Archive</button>
+        </div>
+        <div class="editorial-img-frame">
+          <img src="0002.jpg" alt="Atelier Editorial" />
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 20px;">
+      <div class="reveal" style="text-align: center;">
+        <span class="section-tag">Curated Highlights</span>
+        <h2 class="section-title">Signature <span class="gold-text">Collections</span></h2>
+      </div>
+      <div class="trio-grid reveal">
+        <div class="trio-card" onclick="navigateTo('portfolio')">
+          <img src="https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=900&q=80" alt="Evening Couture" />
+          <div class="trio-overlay">
+            <span>Lookbook 2026</span>
+            <h3>Evening Couture</h3>
+          </div>
+        </div>
+        <div class="trio-card" onclick="navigateTo('portfolio')">
+          <img src="https://images.unsplash.com/photo-1594552072238-b8a33785b261?auto=format&fit=crop&w=900&q=80" alt="Bridal Atelier" />
+          <div class="trio-overlay">
+            <span>Bespoke Series</span>
+            <h3>Bridal Silhouettes</h3>
+          </div>
+        </div>
+        <div class="trio-card" onclick="navigateTo('store')">
+          <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=900&q=80" alt="Ready to Wear" />
+          <div class="trio-overlay">
+            <span>Shop Online</span>
+            <h3>Ready-to-Wear</h3>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================
+       VIEW 2: PORTFOLIO
+       ========================================= -->
+  <section id="view-portfolio" class="page-view">
+    <div class="page-hero">
+      <span class="section-tag">Archive & Lookbook</span>
+      <h2>The <span class="gold-text">Portfolio</span></h2>
+      <p>An intimate showcase of bespoke commissions, bridal designs, and editorial campaigns crafted inside the Niki Vagail Atelier.</p>
+      <div class="filter-bar" id="portfolioFilters">
+        <button class="filter-btn active" onclick="filterPortfolio('All', this)">All Works</button>
+        <button class="filter-btn" onclick="filterPortfolio('Couture', this)">Couture</button>
+        <button class="filter-btn" onclick="filterPortfolio('Bridal', this)">Bridal</button>
+        <button class="filter-btn" onclick="filterPortfolio('Editorial', this)">Editorial</button>
+      </div>
+    </div>
+
+    <div class="portfolio-grid" id="portfolioGrid"></div>
+  </section>
+
+  <!-- =========================================
+       VIEW 3: STORE
+       ========================================= -->
+  <section id="view-store" class="page-view">
+    <div class="page-hero">
+      <span class="section-tag">Private Boutique</span>
+      <h2>Atelier <span class="gold-text">Store</span></h2>
+      <p>Limited-run silhouettes, sculpted eveningwear, and atelier accessories available for direct order and bespoke sizing.</p>
+      <div class="filter-bar" id="storeFilters">
+        <button class="filter-btn active" onclick="filterStore('All', this)">All Pieces</button>
+        <button class="filter-btn" onclick="filterStore('Evening', this)">Evening Wear</button>
+        <button class="filter-btn" onclick="filterStore('Bridal', this)">Bridal</button>
+        <button class="filter-btn" onclick="filterStore('Accessories', this)">Accessories</button>
+      </div>
+    </div>
+
+    <div class="store-grid" id="storeGrid"></div>
+  </section>
+
+  <!-- Lightbox Modal (Portfolio Multi-Photo & Store 4-Photo Popup) -->
+  <div class="modal-backdrop" id="lightboxModal" onclick="if(event.target===this) closeLightbox()">
+    <div class="lightbox-card">
+      <button class="lightbox-close" onclick="closeLightbox()" aria-label="Close">×</button>
+      <div class="lightbox-gallery">
+        <div class="lightbox-stage">
+          <img id="lbImg" class="lb-main-img" src="" alt="" />
+          <button class="lb-nav-btn prev" onclick="prevLightboxImage()" aria-label="Previous photo">‹</button>
+          <button class="lb-nav-btn next" onclick="nextLightboxImage()" aria-label="Next photo">›</button>
+          <div class="lb-counter" id="lbCounter">1 / 6</div>
+        </div>
+        <div class="lb-thumbs" id="lbThumbs"></div>
+      </div>
+      <div class="lightbox-info">
+        <span class="section-tag" id="lbCategory"></span>
+        <h3 class="section-title" id="lbTitle" style="font-size:2.3rem;"></h3>
+        <p class="body-copy" id="lbDesc"></p>
+        <p style="font-size:0.75rem; letter-spacing:0.16em; color:var(--gold-mid); text-transform:uppercase; margin-bottom:26px;" id="lbMeta"></p>
+        <div id="lbActionWrap"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shopping Bag Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeCart()"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="drawer-header">
+      <h3>Your <span class="gold-text">Bag</span></h3>
+      <button class="close-btn" onclick="closeCart()">×</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <div class="cart-empty">Your atelier bag is currently empty.<br>Explore the store to add a piece.</div>
+    </div>
+    <div class="drawer-footer">
+      <div class="subtotal-row">
+        <span>Subtotal</span>
+        <span class="gold-text" id="cartSubtotal">LKR 0</span>
+      </div>
+      <button class="btn-primary" style="width:100%;" onclick="checkout()">Request Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4 style="font-size:1.5rem; letter-spacing:0.2em;">NIKI VAGAIL ATELIER</h4>
+        <p style="max-width:340px;">Bespoke couture, bridal silhouettes, and modern ready-to-wear crafted with timeless devotion to detail.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <a href="javascript:void(0)" onclick="navigateTo('home')">Home</a>
+        <a href="javascript:void(0)" onclick="navigateTo('portfolio')">Portfolio Archive</a>
+        <a href="javascript:void(0)" onclick="navigateTo('store')">Atelier Store</a>
+      </div>
+      <div class="footer-col">
+        <h4>Private Appointments</h4>
+        <p>inquiries@nikivagailatelier.com</p>
+        <p>Instagram: @nikivagailatelier</p>
+        <p>By Appointment Only</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Niki Vagail Atelier. All Rights Reserved.</span>
+      <span>Modern Haute Couture</span>
+    </div>
+  </footer>
+
+  <script>
+    /* =========================================
+       DATA: PORTFOLIO & STORE ITEMS
+       ========================================= */
+    const portfolioItems = [
+      {
+        id: 1,
+        title: "Noir Sovereign Gown",
+        category: "Couture",
+        year: "2026",
+        fabric: "Duchesse Satin & Gold Silk Thread",
+        desc: "An architectural floor-length silhouette designed with hand-draped folds and a sculpted waist.",
+        img: "https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=900&q=85",
+        images: [
+          "https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=900&q=85",
+          "https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=900&q=85",
+          "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=900&q=85",
+          "https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=900&q=85",
+          "https://images.unsplash.com/photo-1594552072238-b8a33785b261?auto=format&fit=crop&w=900&q=85",
+          "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=85"
+        ],
+        tall: true
+      },
+      {
+        id: 2,
+        title: "Ivory Solstice Veil",
+        category: "Bridal",
+        year: "2026",
+        fabric: "Silk Organza & French Lace",
+        desc: "Minimalist bridal elegance featuring delicate pearl edging and a cathedral-length sheer drape.",
+        img: "https://images.unsplash.com/photo-1594552072238-b8a33785b261?auto=format&fit=crop&w=900&q=85",
+        images: [
+          "https://images.unsplash.com/photo-1594552072238-b8a33785b261?auto=format&fit=crop&w=900&q=85",
+          "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=85",
+          "https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=900&q=85",
+          "https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=900&q=85",
+          "https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=900&q=85"
+        ],
+        tall: false
+      },
+      {
+        id: 3,
+        title: "Gilded Dusk Campaign",
+        category: "Editorial",
+        year: "2026",
+        fabric: "Metallic Charmeuse",
+        desc: "A high-fashion editorial exploration of warm gold reflections against stark minimalist shadow.",
+        img: "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=900&q=85",
+        images: [
+          "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=900&q=85",
+          "https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=900&q=85",
+          "https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=900&q=85",
+          "https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=900&q=85",
+          "https://images.unsplash.com/photo-1594552072238-b8a33785b261?auto=format&fit=crop&w=900&q=85",
+          "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=85"
+        ],
+        tall: false
+      },
+      {
+        id: 4,
+        title: "Aurelia Corset Dress",
+        category: "Couture",
+        year: "2025",
+        fabric: "Raw Silk & Boned Crepe",
+        desc: "Tailored precision meets fluid romance in this hand-finished evening centerpiece.",
+        img: "https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=900&q=85",
+        images: [
+          "https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=900&q=85",
+          "https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=900&q=85",
+          "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=900&q=85",
+          "https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=900&q=85",
+          "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=85"
+        ],
+        tall: true
+      },
+      {
+        id: 5,
+        title: "Celeste Bridal Suite",
+        category: "Bridal",
+        year: "2026",
+        fabric: "Ivory Mikado",
+        desc: "Clean sculptural lines crafted for the contemporary bride seeking understated grandeur.",
+        img: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=85",
+        images: [
+          "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=85",
+          "https://images.unsplash.com/photo-1594552072238-b8a33785b261?auto=format&fit=crop&w=900&q=85",
+          "https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=900&q=85",
+          "https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=900&q=85",
+          "https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=900&q=85",
+          "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=900&q=85"
+        ],
+        tall: false
+      },
+      {
+        id: 6,
+        title: "Velvet Horizon Lookbook",
+        category: "Editorial",
+        year: "2025",
+        fabric: "Silk Velvet",
+        desc: "Captured in natural twilight, highlighting the deep luster of bespoke evening textures.",
+        img: "https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=900&q=85",
+        images: [
+          "https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=900&q=85",
+          "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=900&q=85",
+          "https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=900&q=85",
+          "https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=900&q=85",
+          "https://images.unsplash.com/photo-1594552072238-b8a33785b261?auto=format&fit=crop&w=900&q=85"
+        ],
+        tall: false
+      },
+      {
+        id: 7,
+        title: "cowgirl Gown",
+        category: "Couture",
+        year: "2026",
+        fabric: "Duchesse Satin & Gold Silk Thread",
+        desc: "An architectural floor-length silhouette designed with hand-draped folds and a sculpted waist.",
+        img: "https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=900&q=85",
+        images: [
+          "https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=900&q=85",
+          "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=900&q=85",
+          "https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=900&q=85",
+          "https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=900&q=85",
+          "https://images.unsplash.com/photo-1594552072238-b8a33785b261?auto=format&fit=crop&w=900&q=85",
+          "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=85"
+        ],
+        tall: true
+      },
+    ];
+
+    const storeProducts = [
+      {
+        id: 101,
+        title: "Lumina Draped Silk Gown",
+        category: "Evening",
+        badge: "Limited Edition",
+        desc: "Fluid silk draping cut on the bias for effortless evening movement and custom atelier sizing.",
+        fabric: "100% Mulberry Silk",
+        priceLKR: 48500,
+        priceUSD: 165,
+        img: "https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=800&q=85",
+        images: [
+          "https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=800&q=85",
+          "https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=800&q=85",
+          "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=800&q=85",
+          "https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=800&q=85"
+        ]
+      },
+      {
+        id: 102,
+        title: "Sovereign Ivory Bridal Cape",
+        category: "Bridal",
+        badge: "Made to Order",
+        desc: "Sheer bridal cape with hand-finished edges crafted to layer over gowns or ceremony silhouettes.",
+        fabric: "Silk Organza",
+        priceLKR: 36000,
+        priceUSD: 120,
+        img: "https://images.unsplash.com/photo-1594552072238-b8a33785b261?auto=format&fit=crop&w=800&q=85",
+        images: [
+          "https://images.unsplash.com/photo-1594552072238-b8a33785b261?auto=format&fit=crop&w=800&q=85",
+          "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=85",
+          "https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=800&q=85",
+          "https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=800&q=85"
+        ]
+      },
+      {
+        id: 103,
+        title: "Obsidian Midi Slip Dress",
+        category: "Evening",
+        badge: "New Arrival",
+        desc: "Minimalist evening slip featuring a structured neckline and clean back seam finish.",
+        fabric: "Heavy Silk Crepe",
+        priceLKR: 29500,
+        priceUSD: 98,
+        img: "https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=800&q=85",
+        images: [
+          "https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=800&q=85",
+          "https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=800&q=85",
+          "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=800&q=85",
+          "https://images.unsplash.com/photo-1594552072238-b8a33785b261?auto=format&fit=crop&w=800&q=85"
+        ]
+      },
+      {
+        id: 104,
+        title: "Gilded Silk Evening Shawl",
+        category: "Accessories",
+        badge: "Atelier Signature",
+        desc: "Lightweight gold-toned wrap designed for formal receptions, galas, and evening styling.",
+        fabric: "Metallic Silk Blend",
+        priceLKR: 14500,
+        priceUSD: 49,
+        img: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=800&q=85",
+        images: [
+          "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=800&q=85",
+          "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=800&q=85",
+          "https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=800&q=85",
+          "https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=800&q=85"
+        ]
+      },
+      {
+        id: 105,
+        title: "Champagne Bias-Cut Gown",
+        category: "Evening",
+        badge: "Bestseller",
+        desc: "Luminous champagne evening dress sculpted to follow natural contours with a soft train.",
+        fabric: "Charmeuse Satin",
+        priceLKR: 52000,
+        priceUSD: 175,
+        img: "https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=800&q=85",
+        images: [
+          "https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=800&q=85",
+          "https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=800&q=85",
+          "https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=800&q=85",
+          "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=85"
+        ]
+      },
+      {
+        id: 106,
+        title: "Atelier Sculpted Veil",
+        category: "Bridal",
+        badge: "Hand-Finished",
+        desc: "Balanced bridal veil with subtle structured placement and hand-sewn atelier detailing.",
+        fabric: "Bridal Tulle",
+        priceLKR: 22000,
+        priceUSD: 75,
+        img: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=85",
+        images: [
+          "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=85",
+          "https://images.unsplash.com/photo-1594552072238-b8a33785b261?auto=format&fit=crop&w=800&q=85",
+          "https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=800&q=85",
+          "https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=800&q=85"
+        ]
+      }
+    ];
+
+    /* =========================================
+       STATE
+       ========================================= */
+    let currency = 'LKR';
+    let cart = [];
+    const selectedSizes = {};
+    let activeLightboxImages = [];
+    let activeLightboxIndex = 0;
+    let activeLightboxProductId = null;
+
+    /* =========================================
+       PRELOADER & SCROLL EFFECTS
+       ========================================= */
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('preloader').classList.add('hidden');
+      }, 1500);
+      renderPortfolio('All');
+      renderStore('All');
+      observeReveals();
+    });
+
+    window.addEventListener('scroll', () => {
+      const header = document.getElementById('header');
+      header.classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    /* Custom Cursor */
+    const dot = document.getElementById('cursorDot');
+    const ring = document.getElementById('cursorRing');
+    let rx = 0, ry = 0, mx = 0, my = 0;
+
+    document.addEventListener('mousemove', e => {
+      mx = e.clientX;
+      my = e.clientY;
+      dot.style.left = mx + 'px';
+      dot.style.top = my + 'px';
+    });
+
+    function animateCursor() {
+      rx += (mx - rx) * 0.14;
+      ry += (my - ry) * 0.14;
+      ring.style.left = rx + 'px';
+      ring.style.top = ry + 'px';
+      requestAnimationFrame(animateCursor);
+    }
+    animateCursor();
+
+    document.addEventListener('mouseover', e => {
+      if (e.target.closest('button, a, .trio-card, .portfolio-item, .product-card')) {
+        ring.classList.add('active');
+      } else {
+        ring.classList.remove('active');
+      }
+    });
+
+    /* Scroll Reveal Observer */
+    function observeReveals() {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+          }
+        });
+      }, { threshold: 0.15 });
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    }
+
+    /* =========================================
+       NAVIGATION (SPA VIEW SWITCHER)
+       ========================================= */
+    function navigateTo(page) {
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.page === page);
+      });
+
+      document.querySelectorAll('.page-view').forEach(view => {
+        view.classList.remove('visible');
+        setTimeout(() => {
+          view.classList.remove('active');
+        }, 250);
+      });
+
+      setTimeout(() => {
+        const target = document.getElementById(`view-${page}`);
+        target.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        setTimeout(() => {
+          target.classList.add('visible');
+          observeReveals();
+        }, 40);
+      }, 260);
+
+      document.getElementById('mainNav').classList.remove('mobile-open');
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mainNav').classList.toggle('mobile-open');
+    }
+
+    /* =========================================
+       PORTFOLIO & STORE MULTI-PHOTO LIGHTBOX
+       ========================================= */
+    function getMediaImages(item, maxCount) {
+      const list = Array.isArray(item.images) && item.images.length
+        ? item.images
+        : [item.img];
+      return list.slice(0, maxCount);
+    }
+
+    function renderPortfolio(filter) {
+      const grid = document.getElementById('portfolioGrid');
+      const items = filter === 'All' ? portfolioItems : portfolioItems.filter(i => i.category === filter);
+
+      grid.innerHTML = items.map(item => {
+        const gallery = getMediaImages(item, 6);
+        const previewImg = gallery[0] || item.img;
+        return `
+          <div class="portfolio-item ${item.tall ? 'tall' : ''}" onclick="openLightbox(${item.id})">
+            ${gallery.length > 1 ? `<div class="portfolio-count-badge">${gallery.length} Photos</div>` : ''}
+            <img src="${previewImg}" alt="${item.title}" loading="lazy" />
+            <div class="portfolio-meta">
+              <span>${item.category} • ${item.year}</span>
+              <h3>${item.title}</h3>
+              <p>${item.fabric}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function filterPortfolio(cat, btn) {
+      document.querySelectorAll('#portfolioFilters .filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderPortfolio(cat);
+    }
+
+    function openLightbox(id) {
+      const item = portfolioItems.find(i => i.id === id);
+      if (!item) return;
+
+      activeLightboxProductId = null;
+      activeLightboxImages = getMediaImages(item, 6);
+      activeLightboxIndex = 0;
+
+      document.getElementById('lbCategory').textContent = item.category;
+      document.getElementById('lbTitle').textContent = item.title;
+      document.getElementById('lbDesc').textContent = item.desc;
+      document.getElementById('lbMeta').textContent = `${item.fabric} — ${item.year}`;
+      document.getElementById('lbActionWrap').innerHTML = `
+        <button class="btn-primary" onclick="closeLightbox(); navigateTo('store')">Shop Similar Pieces</button>
+      `;
+
+      renderLightboxGallery(item.title, 6);
+      document.getElementById('lightboxModal').classList.add('open');
+    }
+
+    function openStoreLightbox(productId) {
+      const product = storeProducts.find(p => p.id === productId);
+      if (!product) return;
+
+      activeLightboxProductId = product.id;
+      activeLightboxImages = getMediaImages(product, 4);
+      activeLightboxIndex = 0;
+
+      const currentSize = selectedSizes[product.id] || 'S';
+
+      document.getElementById('lbCategory').textContent = `${product.category} • ${product.badge}`;
+      document.getElementById('lbTitle').textContent = product.title;
+      document.getElementById('lbDesc').textContent = product.desc || 'Atelier ready-to-wear piece available for custom sizing.';
+      document.getElementById('lbMeta').textContent = `${formatPrice(product)}${product.fabric ? ` — ${product.fabric}` : ''}`;
+      document.getElementById('lbActionWrap').innerHTML = `
+        <div class="size-row" id="lbSizeRow">
+          ${['XS', 'S', 'M', 'L'].map(sz => `
+            <button type="button" class="size-chip ${currentSize === sz ? 'active' : ''}" onclick="selectLightboxSize(${product.id}, '${sz}', this)">${sz}</button>
+          `).join('')}
+        </div>
+        <button class="btn-primary" style="width:100%;" onclick="addToCart(${product.id}); closeLightbox();">Add to Bag</button>
+      `;
+
+      renderLightboxGallery(product.title, 4);
+      document.getElementById('lightboxModal').classList.add('open');
+    }
+
+    function selectLightboxSize(productId, size, btn) {
+      selectedSizes[productId] = size;
+      btn.parentElement.querySelectorAll('.size-chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      const activeCat = document.querySelector('#storeFilters .filter-btn.active').textContent.replace('All Pieces', 'All').replace('Evening Wear', 'Evening');
+      renderStore(activeCat.trim());
+    }
+
+    function renderLightboxGallery(title = '', maxCols = 6) {
+      const currentSrc = activeLightboxImages[activeLightboxIndex] || '';
+      const imgEl = document.getElementById('lbImg');
+      imgEl.src = currentSrc;
+      imgEl.alt = `${title} photo ${activeLightboxIndex + 1}`;
+
+      document.getElementById('lbCounter').textContent =
+        `${activeLightboxIndex + 1} / ${activeLightboxImages.length}`;
+
+      const hasMultiple = activeLightboxImages.length > 1;
+      document.querySelector('.lb-nav-btn.prev').style.display = hasMultiple ? 'flex' : 'none';
+      document.querySelector('.lb-nav-btn.next').style.display = hasMultiple ? 'flex' : 'none';
+
+      const thumbsEl = document.getElementById('lbThumbs');
+      thumbsEl.classList.toggle('four-cols', maxCols === 4);
+      thumbsEl.style.display = hasMultiple ? 'grid' : 'none';
+      thumbsEl.innerHTML = activeLightboxImages.map((src, idx) => `
+        <button type="button" class="lb-thumb ${idx === activeLightboxIndex ? 'active' : ''}" onclick="setLightboxImage(${idx})">
+          <img src="${src}" alt="Thumbnail ${idx + 1}" />
+        </button>
+      `).join('');
+    }
+
+    function setLightboxImage(index) {
+      if (!activeLightboxImages.length) return;
+      activeLightboxIndex = (index + activeLightboxImages.length) % activeLightboxImages.length;
+      const title = document.getElementById('lbTitle').textContent;
+      const maxCols = activeLightboxProductId !== null ? 4 : 6;
+      renderLightboxGallery(title, maxCols);
+    }
+
+    function prevLightboxImage() {
+      setLightboxImage(activeLightboxIndex - 1);
+    }
+
+    function nextLightboxImage() {
+      setLightboxImage(activeLightboxIndex + 1);
+    }
+
+    function closeLightbox() {
+      activeLightboxProductId = null;
+      document.getElementById('lightboxModal').classList.remove('open');
+    }
+
+    document.addEventListener('keydown', e => {
+      const modal = document.getElementById('lightboxModal');
+      if (!modal.classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') prevLightboxImage();
+      if (e.key === 'ArrowRight') nextLightboxImage();
+    });
+
+    /* =========================================
+       STORE RENDER & CURRENCY
+       ========================================= */
+    function formatPrice(item) {
+      return currency === 'LKR'
+        ? `LKR ${item.priceLKR.toLocaleString()}`
+        : `$${item.priceUSD.toLocaleString()} USD`;
+    }
+
+    function toggleCurrency() {
+      currency = currency === 'LKR' ? 'USD' : 'LKR';
+      document.getElementById('currencyToggle').textContent = currency;
+      const activeCat = document.querySelector('#storeFilters .filter-btn.active').textContent.replace('All Pieces', 'All').replace('Evening Wear', 'Evening');
+      renderStore(activeCat.trim());
+      updateCartUI();
+      showToast(`Prices updated to ${currency}`);
+    }
+
+    function renderStore(filter) {
+      const grid = document.getElementById('storeGrid');
+      const items = filter === 'All' ? storeProducts : storeProducts.filter(p => p.category === filter);
+
+      grid.innerHTML = items.map(p => {
+        const currentSize = selectedSizes[p.id] || 'S';
+        const gallery = getMediaImages(p, 4);
+        const previewImg = gallery[0] || p.img;
+        return `
+          <div class="product-card">
+            <div class="product-img-wrap" onclick="openStoreLightbox(${p.id})">
+              <span class="product-badge">${p.badge}</span>
+              ${gallery.length > 1 ? `<span class="product-count-badge">${gallery.length} Photos</span>` : ''}
+              <img src="${previewImg}" alt="${p.title}" loading="lazy" />
+            </div>
+            <div class="product-body">
+              <div class="product-cat">${p.category}</div>
+              <h3 class="product-title" onclick="openStoreLightbox(${p.id})">${p.title}</h3>
+              <div class="product-price">${formatPrice(p)}</div>
+              <div class="size-row">
+                ${['XS', 'S', 'M', 'L'].map(sz => `
+                  <button class="size-chip ${currentSize === sz ? 'active' : ''}" onclick="selectSize(${p.id}, '${sz}', this)">${sz}</button>
+                `).join('')}
+              </div>
+              <button class="add-to-bag-btn" onclick="addToCart(${p.id})">Add to Bag</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function filterStore(cat, btn) {
+      document.querySelectorAll('#storeFilters .filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderStore(cat);
+    }
+
+    function selectSize(productId, size, btn) {
+      selectedSizes[productId] = size;
+      btn.parentElement.querySelectorAll('.size-chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    /* =========================================
+       SHOPPING BAG LOGIC
+       ========================================= */
+    function addToCart(productId) {
+      const product = storeProducts.find(p => p.id === productId);
+      const size = selectedSizes[productId] || 'S';
+      const existing = cart.find(item => item.id === productId && item.size === size);
+
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...product, size, qty: 1 });
+      }
+
+      updateCartUI();
+      openCart();
+      showToast(`${product.title} (${size}) added to bag`);
+    }
+
+    function changeQty(index, delta) {
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) cart.splice(index, 1);
+      updateCartUI();
+    }
+
+    function removeItem(index) {
+      cart.splice(index, 1);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const countEl = document.getElementById('bagCount');
+      const itemsEl = document.getElementById('cartItems');
+      const subtotalEl = document.getElementById('cartSubtotal');
+
+      const totalQty = cart.reduce((acc, i) => acc + i.qty, 0);
+      countEl.textContent = totalQty;
+
+      if (cart.length === 0) {
+        itemsEl.innerHTML = `<div class="cart-empty">Your atelier bag is currently empty.<br>Explore the store to add a piece.</div>`;
+        subtotalEl.textContent = currency === 'LKR' ? 'LKR 0' : '$0 USD';
+        return;
+      }
+
+      let subtotal = 0;
+      itemsEl.innerHTML = cart.map((item, idx) => {
+        const unitPrice = currency === 'LKR' ? item.priceLKR : item.priceUSD;
+        subtotal += unitPrice * item.qty;
+        return `
+          <div class="cart-item">
+            <img src="${item.img}" alt="${item.title}" />
+            <div class="cart-item-info">
+              <div>
+                <div class="cart-item-title">${item.title}</div>
+                <div class="cart-item-sub">Size: ${item.size} • ${formatPrice(item)}</div>
+              </div>
+              <div class="cart-item-bottom">
+                <div class="qty-ctrl">
+                  <button onclick="changeQty(${idx}, -1)">−</button>
+                  <span>${item.qty}</span>
+                  <button onclick="changeQty(${idx}, 1)">+</button>
+                </div>
+                <button class="remove-item" onclick="removeItem(${idx})">Remove</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      subtotalEl.textContent = currency === 'LKR'
+        ? `LKR ${subtotal.toLocaleString()}`
+        : `$${subtotal.toLocaleString()} USD`;
+    }
+
+    function openCart() {
+      document.getElementById('drawerBackdrop').classList.add('open');
+      document.getElementById('cartDrawer').classList.add('open');
+    }
+
+    function closeCart() {
+      document.getElementById('drawerBackdrop').classList.remove('open');
+      document.getElementById('cartDrawer').classList.remove('open');
+    }
+
+    function checkout() {
+      if (cart.length === 0) {
+        showToast('Your bag is empty');
+        return;
+      }
+
+      const whatsappNumber = '94740860487'; // + ලකුණ නැතුව
+      let message = `*WEBSITE ORDER - Niki Vagail Atelier*\n\n`;
+      let subtotal = 0;
+
+      cart.forEach((item, index) => {
+        const unitPrice = currency === 'LKR' ? item.priceLKR : item.priceUSD;
+        const itemTotal = unitPrice * item.qty;
+        subtotal += itemTotal;
+        const priceText = currency === 'LKR' 
+          ? `LKR ${itemTotal.toLocaleString()}` 
+          : `$${itemTotal.toLocaleString()} USD`;
+
+        message += `${index + 1}. *${item.title}*\n`;
+        message += `   Size: ${item.size} | Qty: ${item.qty} | ${priceText}\n\n`;
+      });
+
+      const subtotalText = currency === 'LKR' 
+        ? `LKR ${subtotal.toLocaleString()}` 
+        : `$${subtotal.toLocaleString()} USD`;
+
+      message += `*Total Subtotal: ${subtotalText}*`;
+
+      // WhatsApp URL එක හදලා අලුත් tab එකකින් open කරනවා
+      const encodedMessage = encodeURIComponent(message);
+      const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+      window.open(whatsappUrl, '_blank');
+
+      // Cart එක clear කරලා toast එක පෙන්නනවා
+      cart = [];
+      updateCartUI();
+      closeCart();
+      showToast('Redirecting to WhatsApp...');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2800);
+    }
+  </script>
+</body>
+</html>
